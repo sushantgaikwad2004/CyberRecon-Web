@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scan Results</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #161b22;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,255,255,0.15);
+        }
+
+        h1 {
+            color: #58a6ff;
+            margin: 0;
+        }
+
+        .section {
+            margin: 30px auto;
+            background: #161b22;
+            padding: 25px;
+            width: 85%;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,255,255,0.1);
+        }
+
+        h2 {
+            color: #2ea043;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            background: #0d1117;
+            margin-bottom: 8px;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+        }
+
+        .back-btn {
+            display: block;
+            width: 150px;
+            margin: 30px auto;
+            text-align: center;
+            background: #238636;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #2ea043;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Scan Results for {{ domain }}</h1>
+    </div>
+
+    <div class="section">
+        <h2>Basic Information</h2>
+        <p><b>IP:</b> {{ basic.ip }}</p>
+        <p><b>Status Code:</b> {{ basic.status }}</p>
+        <p><b>Country:</b> {{ basic.country }}</p>
+        <p><b>City:</b> {{ basic.city }}</p>
+        <p><b>ISP:</b> {{ basic.isp }}</p>
+    </div>
+
+    <div class="section">
+        <h2>WHOIS Information</h2>
+        <p><b>Registrar:</b> {{ whois_data.registrar }}</p>
+        <p><b>Created On:</b> {{ whois_data.creation }}</p>
+        <p><b>Expires On:</b> {{ whois_data.expiry }}</p>
+        <p><b>Name Servers:</b> {{ whois_data.nameservers }}</p>
+    </div>
+
+    <div class="section">
+        <h2>DNS Records</h2>
+        <p><b>A Record:</b> {{ dns_data["A"] }}</p>
+        <p><b>NS Record:</b> {{ dns_data["NS"] }}</p>
+        <p><b>MX Record:</b> {{ dns_data["MX"] }}</p>
+    </div>
+
+    <div class="section">
+        <h2>Subdomains Found</h2>
+        <ul>
+        {% for s in subs %}
+            <li>{{ s }}</li>
+        {% endfor %}
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Open Ports</h2>
+        <p>{{ ports }}</p>
+    </div>
+
+    <a href="/" class="back-btn">Scan Another</a>
+
+</body>
+</html>
